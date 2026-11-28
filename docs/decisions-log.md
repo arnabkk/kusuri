@@ -55,3 +55,8 @@ The key product and technical decisions behind Kusuri, logged by day.
 **Defined the core's boundaries.** Added `Ports.swift` to `KusuriCore`: protocols for the clock, storage (medications, dose events, settings) and the reminder screen. The core depends only on these protocols, and the app supplies the real versions, so business rules never touch SwiftUI or the file system and can be tested with fakes. Medications and dose events have separate repositories so each part of the app depends only on the data it uses.
 
 **Snooze follows the escalation timeline.** A snooze hides the card until the next reminder time rather than for a user-chosen length, so there is one snooze rule and it can never push past the 60-minute deadline. Removed the unused snoozeMinutes setting.
+
+## 2026-11-28
+
+- **Snooze length:** There is no separate snooze setting. Snoozing pushes the reminder back to the next step in the escalation timeline (every 5 minutes for 30 minutes, then every 10 minutes), and the 60-minute deadline for Missed stays fixed. This keeps a single source of truth for reminder timing in `Escalation.swift`.
+- **Overlapping doses of the same medication:** If a later dose comes due while an earlier dose of the same medication is still unanswered, both are shown in the same card, each with its own Taken / Snooze / Skip. Each dose keeps its own escalation clock and becomes Missed at its own 60-minute mark. Nothing is merged or auto-resolved, so the log records exactly what happened to each dose.

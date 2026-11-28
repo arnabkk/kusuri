@@ -154,8 +154,6 @@ All data stays on the user's Mac. There are no accounts, servers or analytics in
 
 ## Open questions
 
-- [ ] How long is one snooze (5, 10 or 15 minutes)?
-- [ ] If a later dose of the same medication comes due while an earlier one is unanswered, does the earlier one become Missed straight away?
 - [ ] Minimum supported macOS version
 - [ ] Target date for the first tester release on GitHub
 - [ ] How to find the first 10 to 30 testers, and what to ask them after two weeks
