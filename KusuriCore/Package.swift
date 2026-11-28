@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "KusuriCore", targets: ["KusuriCore"])
     ],
     targets: [
-        .target(name: "KusuriCore")
+        .target(name: "KusuriCore"),
+        .testTarget(name: "KusuriCoreTests", dependencies: ["KusuriCore"])
     ]
 )
