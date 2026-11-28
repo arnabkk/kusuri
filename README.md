@@ -152,6 +152,13 @@ All data stays on the user's Mac. There are no accounts, servers or analytics in
 
 ---
 
+## Running the tests
+
+The core logic lives in the `KusuriCore` Swift package and needs only the Swift toolchain (Xcode Command Line Tools are enough):
+
+    cd KusuriCore
+    swift test
+
 ## Open questions
 
 - [ ] Minimum supported macOS version
